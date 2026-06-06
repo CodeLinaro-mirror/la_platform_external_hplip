@@ -57,9 +57,7 @@ cc_defaults {
         "-Wno-tautological-pointer-compare",
         "-Wno-constant-conversion",
         "-Wno-missing-braces",
-    ],
-    visibility: [
-        "//visibility:private",
+        "-Wno-tautological-constant-out-of-range-compare",
     ],
 }
 
@@ -78,6 +76,9 @@ cc_binary {
     shared_libs: [
         "libcups",
         "libppd",
+    ],
+    visibility: [
+        "//vendor:__subpackages__",
     ],
 }
 
@@ -151,5 +152,8 @@ cc_binary {
         "libjpeg",
         "libz",
         "libppd",
+    ],
+    visibility: [
+        "//vendor:__subpackages__",
     ],
 }
